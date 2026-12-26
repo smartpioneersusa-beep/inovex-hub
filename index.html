@@ -31,7 +31,7 @@
   <div class="brand">INOVEX GROUP LLC</div>
   <h1 id="t">INOVEX Hub</h1>
   <p id="sub">All company systems in one place – INOVEX staff only</p>
-  <a class="btn" id="go" href="#">Sign in with your INOVEX Google account</a>
+  <a class="btn" id="go" href="#">Open INOVEX Hub</a>
   <div id="wait" hidden><div class="spin"></div><div id="msg">Opening…</div></div>
   <p class="small"><a href="#" id="lang">العربية</a></p>
 </div>
@@ -40,12 +40,12 @@
 (function () {
   var C = window.HUB_CONFIG, $ = function (i) { return document.getElementById(i); };
   var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
-  var AR = { t: 'بوابة إنوفكس', sub: 'جميع أنظمة الشركة في مكان واحد – لموظفي إنوفكس فقط', go: 'الدخول بحساب Google الخاص بإنوفكس', msg: 'جارٍ الفتح…', lang: 'English' };
+  var AR = { t: 'بوابة إنوفكس', sub: 'جميع أنظمة الشركة في مكان واحد – لموظفي إنوفكس فقط', go: 'فتح بوابة إنوفكس', msg: 'جارٍ الفتح…', lang: 'English' };
   var EN = {}; Object.keys(AR).forEach(function (k) { EN[k] = $(k).textContent; });
   function lang(l) { var T = l === 'ar' ? AR : EN; document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr'; Object.keys(T).forEach(function (k) { $(k).textContent = T[k]; }); set('hub-lang', l); }
   lang(get('hub-lang') || (/^ar/i.test(navigator.language) ? 'ar' : 'en'));
   $('lang').onclick = function (e) { e.preventDefault(); lang(document.documentElement.lang === 'ar' ? 'en' : 'ar'); };
-  $('go').onclick = function (e) { e.preventDefault(); $('go').hidden = true; $('wait').hidden = false; location.replace(C.staffUrl); };
+  $('go').onclick = function (e) { e.preventDefault(); $('go').hidden = true; $('wait').hidden = false; var m = location.search.match(/[?&]sys=([a-z0-9-]+)/i); location.replace(C.staffUrl + (m ? '?sys=' + m[1] : '')); };
 })();
 </script>
 </body>
